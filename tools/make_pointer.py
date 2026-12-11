@@ -2,9 +2,12 @@
 
     uv run python tools/make_pointer.py sm [--wheel PATH] [--out dist]
 
-The sdist carries the HF wheel's own METADATA (so pip and uv resolve the
-model's real dependencies without building), the pin, and the fetch backend.
-Without --wheel the pinned wheel is downloaded once to read its METADATA.
+The sdist carries one metadata file, used as both PKG-INFO and the installed
+METADATA: the HF wheel's header (so pip and uv resolve the model's real
+dependencies without building) with the PyPI version and latincy URLs set,
+and the pointer README (tools/pointer/README.md) as description. It also
+carries the pin and the fetch backend. Without --wheel the pinned wheel is
+downloaded once to read its header.
 """
 
 from __future__ import annotations

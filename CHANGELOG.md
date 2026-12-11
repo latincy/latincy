@@ -12,4 +12,6 @@ First PyPI release of the LatinCy 0.3 models: `la_core_web_sm`, `_md`, `_lg` 3.9
 - `LATINCY_WHEELHOUSE=<dir>` installs from local copies of the wheels (offline / cluster); the sha256 is still checked.
 - `latincy.load(size)` loads a pipeline by size; with no size it loads `sm` and emits `SmallModelWarning` with the install command for `lg` / `trf`.
 - `python -m latincy` lists the four sizes, their versions and download sizes, and which are installed.
+- `latincy` declares Python 3.10–3.14 classifiers (each installs `latincy` + `la-core-web-sm` and loads the model; trf tested on 3.12), so the PyPI "Python versions" badge lists them.
+- Pointer install now refuses a model wheel without its bundled model card (`README.md`), as it already did for a missing `meta.json`.
 - Pins: `src/latincy/models.json` (model version, PyPI version, HF commit, sha256, bytes per size); `pyproject.toml` pins and the README model table must match it (tested).

@@ -179,6 +179,22 @@ def test_meta_url_refuses_ambiguous(tmp_path, wheel, entry):
         backend._set_card_link(b"https://github.com/diyclassics/latincy_ext only", "https://h/x")
 
 
+def test_build_wheel_refuses_missing_card(tmp_path, entry, monkeypatch):
+    path = tmp_path / "house2" / "la_core_web_xx-1.2.3-py3-none-any.whl"
+    path.parent.mkdir()
+    with zipfile.ZipFile(path, "w") as z:
+        for p in META_PATHS:
+            z.writestr(p, META_JSON)
+        z.writestr("la_core_web_xx-1.2.3.dist-info/METADATA", METADATA)
+    entry["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    src, backend = _unpack(make_pointer.make_pointer(entry, path, tmp_path / "dist"), tmp_path / "u")
+    monkeypatch.setenv("LATINCY_WHEELHOUSE", str(path.parent))
+    out = tmp_path / "out"
+    out.mkdir()
+    with pytest.raises(RuntimeError, match="missing.*README.md"):
+        backend.build_wheel(str(out))
+
+
 def test_make_pointer_refuses_wrong_sha(tmp_path, wheel, entry):
     entry["sha256"] = "0" * 64
     with pytest.raises(SystemExit):

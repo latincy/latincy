@@ -6,6 +6,18 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
+# Python versions: each installs latincy + la-core-web-sm and loads the model (2026-11-25).
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Natural Language :: Latin",
+    "Topic :: Text Processing :: Linguistic",
+    "Operating System :: OS Independent",
+]
 authors = [{ name = "Patrick J. Burns" }]
 # Model pins: must equal src/latincy/models.json (tests/test_table.py).
 # Each la-core-web-* on PyPI is a pointer sdist that installs the HF wheel.

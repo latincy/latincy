@@ -134,6 +134,7 @@ def _revision(src: Path, wheel_directory: Path) -> str:
                 metas.discard(arc)
             elif arc == card:
                 data = _set_card_link(zin.read(info), PIN["model_url"])
+                card = None
             if data is not None:
                 zout.writestr(out, data)
                 h.update(data)
@@ -145,8 +146,9 @@ def _revision(src: Path, wheel_directory: Path) -> str:
                         h.update(chunk)
                         size += len(chunk)
             rows.writerow([arc, "sha256=" + base64.urlsafe_b64encode(h.digest()).rstrip(b"=").decode(), size])
-        if metas:
-            raise RuntimeError(f"wheel is missing {sorted(metas)}; refusing to install.")
+        missing = sorted(metas) + ([card] if card else [])
+        if missing:
+            raise RuntimeError(f"wheel is missing {missing}; refusing to install.")
         rows.writerow([new_di + "RECORD", "", ""])
         zout.writestr(new_di + "RECORD", record.getvalue())
     return name
