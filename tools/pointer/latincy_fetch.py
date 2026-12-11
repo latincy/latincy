@@ -14,6 +14,9 @@ LatinCy release version (e.g. 0.3.0 for model 3.9.8). What changes:
 Every other file, including weights, vectors, code (functions.py) and the
 rest of meta.json and README.md, is copied byte for byte.
 
+The build refuses, leaving no wheel behind, a wheel that lacks either
+meta.json copy or the bundled README.md, or that has any entry twice.
+
 Standard library only: the build needs no requirements.
 
 LATINCY_WHEELHOUSE: a folder to take the wheel from instead of downloading
@@ -106,21 +109,37 @@ def _set_card_link(raw: bytes, url: str) -> bytes:
 
 
 def _revision(src: Path, wheel_directory: Path) -> str:
-    """Copy the wheel under PIN['version']; see the module docstring for what changes."""
+    """Copy the wheel under PIN['version']; see the module docstring for what changes.
+
+    Written to a .part file and renamed only on success, so a refusal leaves no wheel behind.
+    """
+    name = f"{PIN['dist']}-{PIN['version']}-py3-none-any.whl"
+    final = Path(wheel_directory) / name
+    part = final.with_name(name + ".part")
+    try:
+        _write_revision(src, part)
+        os.replace(part, final)
+    finally:
+        part.unlink(missing_ok=True)
+    return name
+
+
+def _write_revision(src: Path, dst: Path) -> None:
     dist, old, new = PIN["dist"], PIN["wheel_version"], PIN["version"]
     old_di, new_di = f"{dist}-{old}.dist-info/", f"{dist}-{new}.dist-info/"
     metas = {f"{dist}/meta.json", f"{dist}/{dist}-{old}/meta.json"}
     card = f"{dist}/{dist}-{old}/README.md"
-    name = f"{dist}-{new}-py3-none-any.whl"
+    seen: set[str] = set()
     record = io.StringIO()
     rows = csv.writer(record, lineterminator="\n")
-    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(
-        Path(wheel_directory) / name, "w", zipfile.ZIP_DEFLATED
-    ) as zout:
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
         for info in zin.infolist():
             if info.is_dir():
                 continue
             arc = new_di + info.filename[len(old_di):] if info.filename.startswith(old_di) else info.filename
+            if arc in seen:
+                raise RuntimeError(f"wheel has {arc} more than once; refusing to install.")
+            seen.add(arc)
             if arc == new_di + "RECORD":
                 continue
             out = zipfile.ZipInfo(arc, date_time=info.date_time)
@@ -131,10 +150,8 @@ def _revision(src: Path, wheel_directory: Path) -> str:
                 data = (HERE / "METADATA").read_bytes()
             elif arc in metas:
                 data = _set_meta_url(zin.read(info), PIN["model_url"])
-                metas.discard(arc)
             elif arc == card:
                 data = _set_card_link(zin.read(info), PIN["model_url"])
-                card = None
             if data is not None:
                 zout.writestr(out, data)
                 h.update(data)
@@ -146,12 +163,11 @@ def _revision(src: Path, wheel_directory: Path) -> str:
                         h.update(chunk)
                         size += len(chunk)
             rows.writerow([arc, "sha256=" + base64.urlsafe_b64encode(h.digest()).rstrip(b"=").decode(), size])
-        missing = sorted(metas) + ([card] if card else [])
+        missing = sorted((metas | {card}) - seen)
         if missing:
             raise RuntimeError(f"wheel is missing {missing}; refusing to install.")
         rows.writerow([new_di + "RECORD", "", ""])
         zout.writestr(new_di + "RECORD", record.getvalue())
-    return name
 
 
 def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
