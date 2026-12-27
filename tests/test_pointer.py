@@ -94,7 +94,7 @@ def test_pkg_info_drops_empty_fields():
 
 
 def test_readme_required(tmp_path, wheel, entry):
-    with pytest.raises(SystemExit, match="rule 8"):
+    with pytest.raises(SystemExit, match="a PyPI README is required"):
         make_pointer.make_pointer(entry, wheel, tmp_path / "dist", readme=tmp_path / "missing.md")
 
 

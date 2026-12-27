@@ -14,7 +14,7 @@ inputs = []
 # The la-core-web-{sm,md,lg,trf} pointer sdists: no model inside. At install time the build
 # backend downloads the model wheel pinned in src/latincy/models.json (HF repo, revision, sha256)
 # from huggingface.co/latincy. Each model's sources are recorded and credited on its Hugging Face
-# model card and in the README bundled in its wheel (latincy-pipelines).
+# model card and in the README bundled in its wheel.
 [artifacts.pointers]
 path = "tools/pointer/"
 license = "MIT"

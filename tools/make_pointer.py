@@ -74,7 +74,7 @@ def set_version(metadata: str, version: str) -> str:
 
 def set_urls(metadata: str, entry: dict) -> str:
     """Public links come from the table, never from the wheel: the 3.9.x wheels
-    carry a github.com/diyclassics Home-page (release gate rule 6)."""
+    carry a github.com/diyclassics Home-page, the wrong owner."""
     head, sep, body = metadata.partition("\n\n")
     lines = [ln for ln in head.splitlines() if not ln.startswith(("Home-page:", "Project-URL:"))]
     lines += [
@@ -86,11 +86,11 @@ def set_urls(metadata: str, entry: dict) -> str:
 
 
 def readme_text(entry: dict, template: Path = README) -> str:
-    """The PyPI page for a pointer: its own README, never the HF model card
-    (release gate rule 8). $dist/$version/$repo/$install_name are filled in so
+    """The PyPI page for a pointer: its own README, never the HF model card.
+    $dist/$version/$repo/$install_name are filled in so
     version strings always equal the version shipping."""
     if not template.is_file():
-        raise SystemExit(f"{template}: a PyPI README is required (release gate rule 8)")
+        raise SystemExit(f"{template}: a PyPI README is required")
     size = entry["dist"].rsplit("_", 1)[-1]
     text = string.Template(template.read_text(encoding="utf-8")).substitute(
         dist=entry["dist"],
@@ -129,7 +129,7 @@ def make_pointer(entry: dict, wheel: Path, out_dir: Path, readme: Path = README)
     pypi_version = entry.get("pypi_version", entry["version"])
     header = set_urls(set_version(wheel_metadata(wheel, entry), pypi_version), entry)
     # One metadata for both: what PyPI shows (PKG-INFO) is what gets installed
-    # (METADATA), never the HF model card (release gate rules 6, 8).
+    # (METADATA), never the HF model card.
     metadata = pkg_info(header, readme_text(entry, readme))
     pin = {
         "dist": entry["dist"],

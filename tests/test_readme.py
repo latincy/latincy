@@ -1,4 +1,4 @@
-"""README model grid must match src/latincy/models.json (release gate rule 8)."""
+"""README model grid must match src/latincy/models.json."""
 
 import json
 import re
