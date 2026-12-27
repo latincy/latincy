@@ -20,3 +20,11 @@ path = "tools/pointer/"
 license = "MIT"
 published = ["pypi:la-core-web-sm", "pypi:la-core-web-md", "pypi:la-core-web-lg", "pypi:la-core-web-trf"]
 inputs = []
+
+# README cover (also the catalog cover, LAT-033).
+[artifacts.cover]
+path = "assets/latincy-v0_3-cover.png"
+license = "public-domain"
+inputs = [
+  { ref = "gesner-historia-animalium-iv-1604", role = "publishes", via = "\"Cancelli in buccino effigies\" woodcut (p. 164): the shell repeated four times, set with the LatinCy Installer label (README cover)" },
+]

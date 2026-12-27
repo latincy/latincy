@@ -8,6 +8,9 @@
 
 Installs and loads the [LatinCy](https://huggingface.co/latincy) spaCy pipelines for Latin.
 
+<p align="center"><img src="https://raw.githubusercontent.com/latincy/latincy/main/assets/latincy-v0_3-cover.png" alt="LatinCy Installer v0.3.0 — Cancellus" width="400"></p>
+<p align="center"><sub>« Cancelli in buccino effigies » — from Conrad Gesner's <i>Historiae animalium liber IV, qui est de piscium &amp; aquatilium animantium natura</i> (Frankfurt, 1604), p. 164; <a href="https://archive.org/details/ConradiGesnerimIVGess/page/164/mode/1up">Internet Archive</a></sub></p>
+
 ## Install
 
 ```bash
