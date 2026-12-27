@@ -9,7 +9,7 @@
       "filename": "la_core_web_sm-3.9.8-py3-none-any.whl",
       "sha256": "32c981b04ac18e567445362d092b6bbce6b715a40d1686975502c727c867c39b",
       "bytes": 19192061,
-      "pypi_version": "0.3.0rc1"
+      "pypi_version": "0.3.0"
     },
     "md": {
       "dist": "la_core_web_md",
@@ -19,7 +19,7 @@
       "filename": "la_core_web_md-3.9.8-py3-none-any.whl",
       "sha256": "73703cddc90b4cc945833ae9824b1edf397c4f4c8ec69dd4e39883fc82a5ae11",
       "bytes": 72876704,
-      "pypi_version": "0.3.0rc1"
+      "pypi_version": "0.3.0"
     },
     "lg": {
       "dist": "la_core_web_lg",
@@ -29,7 +29,7 @@
       "filename": "la_core_web_lg-3.9.8-py3-none-any.whl",
       "sha256": "5b5ca107fd74f5d5abc5269aa3a9710a93c69ff31109c89a5d7ac289f9ddfe72",
       "bytes": 296937794,
-      "pypi_version": "0.3.0rc1"
+      "pypi_version": "0.3.0"
     },
     "trf": {
       "dist": "la_core_web_trf",
@@ -39,7 +39,7 @@
       "filename": "la_core_web_trf-3.9.10-py3-none-any.whl",
       "sha256": "107bb46532b5330e5bda4b73ef79f3ffc99e38ff5e4dae2dc59a6a31f7f40adf",
       "bytes": 1688948946,
-      "pypi_version": "0.3.0rc1"
+      "pypi_version": "0.3.0"
     }
   }
 }

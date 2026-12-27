@@ -23,10 +23,10 @@ Each model can also be installed on its own, e.g. `pip install la-core-web-lg`.
 
 | size | PyPI package | model on Hugging Face | model version | download |
 |---|---|---|---|---|
-| sm | `la-core-web-sm` 0.3.0rc1 | [latincy/la_core_web_sm](https://huggingface.co/latincy/la_core_web_sm) | 3.9.8 | 19 MB |
-| md | `la-core-web-md` 0.3.0rc1 | [latincy/la_core_web_md](https://huggingface.co/latincy/la_core_web_md) | 3.9.8 | 73 MB |
-| lg | `la-core-web-lg` 0.3.0rc1 | [latincy/la_core_web_lg](https://huggingface.co/latincy/la_core_web_lg) | 3.9.8 | 297 MB |
-| trf | `la-core-web-trf` 0.3.0rc1 | [latincy/la_core_web_trf](https://huggingface.co/latincy/la_core_web_trf) | 3.9.10 | 1689 MB |
+| sm | `la-core-web-sm` 0.3.0 | [latincy/la_core_web_sm](https://huggingface.co/latincy/la_core_web_sm) | 3.9.8 | 19 MB |
+| md | `la-core-web-md` 0.3.0 | [latincy/la_core_web_md](https://huggingface.co/latincy/la_core_web_md) | 3.9.8 | 73 MB |
+| lg | `la-core-web-lg` 0.3.0 | [latincy/la_core_web_lg](https://huggingface.co/latincy/la_core_web_lg) | 3.9.8 | 297 MB |
+| trf | `la-core-web-trf` 0.3.0 | [latincy/la_core_web_trf](https://huggingface.co/latincy/la_core_web_trf) | 3.9.10 | 1689 MB |
 
 The PyPI version is the LatinCy release (0.3.0); `nlp.meta["version"]` reports the model's own version.
 
