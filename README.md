@@ -63,12 +63,10 @@ LATINCY_WHEELHOUSE=/path/to/wheels pip install "latincy[lg]"
 
 ## Credits
 
-<<PJB: review>>
 The models' training data and other sources are credited on each model card (links above).
 
 ## Citation
 
-<<PJB: review>>
 See [CITATION.cff](https://github.com/latincy/latincy/blob/main/CITATION.cff).
 
 ## License
