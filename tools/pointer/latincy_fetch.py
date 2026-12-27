@@ -9,7 +9,8 @@ LatinCy release version (e.g. 0.3.0 for model 3.9.8). What changes:
 - the top-level "url" value in the model's two meta.json copies, and the one
   dead https://github.com/diyclassics/latincy link in the bundled model card
   (README.md in the model directory), each set to the model's Hugging Face
-  repo. Only those bytes change.
+  repo. Only those bytes change. A wheel built with them already set
+  (la_core_web_trf 3.9.10 on) has them copied unchanged.
 
 Every other file, including weights, vectors, code (functions.py) and the
 rest of meta.json and README.md, is copied byte for byte.
@@ -89,7 +90,12 @@ _URL_FIELD = re.compile(rb'("url"\s*:\s*)"[^"]*"')
 
 
 def _set_meta_url(raw: bytes, url: str) -> bytes:
-    """Replace the value of meta.json's single "url" key, leaving every other byte."""
+    """Replace the value of meta.json's single "url" key, leaving every other byte.
+
+    Already set to url (a wheel built with the fix): returned unchanged.
+    """
+    if json.loads(raw).get("url") == url:
+        return raw
     if len(_URL_FIELD.findall(raw)) != 1:
         raise RuntimeError('meta.json: expected exactly one "url" key; refusing to guess.')
     out = _URL_FIELD.sub(lambda m: m.group(1) + json.dumps(url).encode(), raw)
@@ -102,8 +108,14 @@ _DEAD_LINK = re.compile(rb"https://github\.com/diyclassics/latincy(?![\w/-])")
 
 
 def _set_card_link(raw: bytes, url: str) -> bytes:
-    """Replace the bundled model card's one dead diyclassics link, leaving every other byte."""
-    if len(_DEAD_LINK.findall(raw)) != 1:
+    """Replace the bundled model card's one dead diyclassics link, leaving every other byte.
+
+    No dead link and url already present (a wheel built with the fix): returned unchanged.
+    """
+    dead = len(_DEAD_LINK.findall(raw))
+    if dead == 0 and url.encode() in raw:
+        return raw
+    if dead != 1:
         raise RuntimeError("README.md: expected exactly one dead diyclassics link; refusing to guess.")
     return _DEAD_LINK.sub(url.encode(), raw)
 

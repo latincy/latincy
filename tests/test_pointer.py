@@ -219,3 +219,43 @@ def test_make_pointer_refuses_wrong_sha(tmp_path, wheel, entry):
     entry["sha256"] = "0" * 64
     with pytest.raises(SystemExit):
         make_pointer.make_pointer(entry, wheel, tmp_path / "dist")
+
+
+def test_meta_and_card_already_fixed_copied_unchanged(tmp_path, entry, monkeypatch):
+    """la_core_web_trf 3.9.10 layout: url already set, source urls in meta.json, HF Author link."""
+    hf = "https://huggingface.co/latincy/la_core_web_xx"
+    meta = (
+        '{\n  "lang":"la",\n  "url":"%s",\n'
+        '  "sources":[{"name":"A","url":"https://a.example"},{"name":"B","url":"https://b.example"}]\n}' % hf
+    )
+    card = "| **Author** | [A. Author](%s) |\nsee latincy_ext\n" % hf
+    path = tmp_path / "house4" / "la_core_web_xx-1.2.3-py3-none-any.whl"
+    path.parent.mkdir()
+    with zipfile.ZipFile(path, "w") as z:
+        for p in META_PATHS:
+            z.writestr(p, meta)
+        z.writestr(CARD, card)
+        z.writestr("la_core_web_xx-1.2.3.dist-info/METADATA", METADATA)
+    entry.update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), pypi_version="0.3.0")
+    src, backend = _unpack(make_pointer.make_pointer(entry, path, tmp_path / "dist"), tmp_path / "u")
+    monkeypatch.setenv("LATINCY_WHEELHOUSE", str(path.parent))
+    out = tmp_path / "out"
+    out.mkdir()
+    name = backend.build_wheel(str(out))
+    with zipfile.ZipFile(out / name) as new:
+        assert new.read(CARD).decode() == card
+        for p in META_PATHS:
+            assert new.read(p).decode() == meta
+
+
+def test_already_fixed_check_is_strict(tmp_path, wheel, entry):
+    src, backend = _unpack(make_pointer.make_pointer(entry, wheel, tmp_path / "dist"), tmp_path / "u")
+    hf = "https://huggingface.co/latincy/la_core_web_xx"
+    with pytest.raises(RuntimeError, match="exactly one"):  # wrong url, several url keys
+        backend._set_meta_url(b'{"url":"https://other","sources":[{"url":"b"}]}', hf)
+    with pytest.raises(RuntimeError, match="exactly one"):  # no dead link, but no HF link either
+        backend._set_card_link(b"| **Author** | [A](https://elsewhere.example) |", hf)
+    with pytest.raises(RuntimeError, match="exactly one"):  # HF link present, but two dead links
+        backend._set_card_link(
+            (hf + " https://github.com/diyclassics/latincy https://github.com/diyclassics/latincy").encode(), hf
+        )
