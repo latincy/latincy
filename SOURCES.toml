@@ -1,0 +1,22 @@
+# Data inventory (machine-readable): what this repo produces and what each output is built from.
+# ref: a LatinCy catalog resource id, or "<repo>:<artifact>" for another LatinCy repo's output.
+# role: publishes | trains | informs | evaluates | tests | cites | reads.
+# license: SPDX-style id; "internal" = not distributed; "unknown" = nothing declared.
+schema = 1
+
+# The installer: code only. The models are optional dependencies (extras sm/md/lg/trf).
+[artifacts.package]
+path = "src/latincy/"
+license = "MIT"
+published = ["github:latincy/latincy", "pypi:latincy"]
+inputs = []
+
+# The la-core-web-{sm,md,lg,trf} pointer sdists: no model inside. At install time the build
+# backend downloads the model wheel pinned in src/latincy/models.json (HF repo, revision, sha256)
+# from huggingface.co/latincy. Each model's sources are recorded and credited on its Hugging Face
+# model card and in the README bundled in its wheel (latincy-pipelines).
+[artifacts.pointers]
+path = "tools/pointer/"
+license = "MIT"
+published = ["pypi:la-core-web-sm", "pypi:la-core-web-md", "pypi:la-core-web-lg", "pypi:la-core-web-trf"]
+inputs = []

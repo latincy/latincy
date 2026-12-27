@@ -61,6 +61,21 @@ To install without network access to Hugging Face, download the wheels named in 
 LATINCY_WHEELHOUSE=/path/to/wheels pip install "latincy[lg]"
 ```
 
+## Credits
+
+<!-- credits:start (generated from the LatinCy resource catalog; do not edit by hand) -->
+<<PJB: review>>
+No third-party data.
+<!-- credits:end -->
+
+<<PJB: review>>
+The models' training data and other sources are credited on each model card (links above).
+
+## Citation
+
+<<PJB: review>>
+See [CITATION.cff](https://github.com/latincy/latincy/blob/main/CITATION.cff).
+
 ## License
 
 MIT
