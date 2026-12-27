@@ -33,12 +33,12 @@
     },
     "trf": {
       "dist": "la_core_web_trf",
-      "version": "3.9.9",
+      "version": "3.9.10",
       "repo": "latincy/la_core_web_trf",
-      "revision": "8e4accad1fd30bc962703d00ac3e7c0374125af0",
-      "filename": "la_core_web_trf-3.9.9-py3-none-any.whl",
-      "sha256": "040951755d50c3a6a743c2d3273c79e0fc7730a2e0b4f643c708a543a1ebf7ff",
-      "bytes": 1688946248,
+      "revision": "0998866dfed04656786d1a9824276034e551c287",
+      "filename": "la_core_web_trf-3.9.10-py3-none-any.whl",
+      "sha256": "107bb46532b5330e5bda4b73ef79f3ffc99e38ff5e4dae2dc59a6a31f7f40adf",
+      "bytes": 1688948946,
       "pypi_version": "0.3.0rc1"
     }
   }
