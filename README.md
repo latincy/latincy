@@ -24,19 +24,21 @@ Each model can also be installed on its own, e.g. `pip install la-core-web-lg`.
 
 ## Models
 
+<<PJB: review>>
+
 | size | PyPI package | model on Hugging Face | model version | download |
 |---|---|---|---|---|
-| sm | `la-core-web-sm` 0.3.0 | [latincy/la_core_web_sm](https://huggingface.co/latincy/la_core_web_sm) | 3.9.8 | 19 MB |
-| md | `la-core-web-md` 0.3.0 | [latincy/la_core_web_md](https://huggingface.co/latincy/la_core_web_md) | 3.9.8 | 73 MB |
-| lg | `la-core-web-lg` 0.3.0 | [latincy/la_core_web_lg](https://huggingface.co/latincy/la_core_web_lg) | 3.9.8 | 297 MB |
-| trf | `la-core-web-trf` 0.3.0 | [latincy/la_core_web_trf](https://huggingface.co/latincy/la_core_web_trf) | 3.9.10 | 1689 MB |
+| sm | `la-core-web-sm` 0.4.1 | [latincy/la_core_web_sm](https://huggingface.co/latincy/la_core_web_sm) | 0.4.1 | 27 MB |
+| md | `la-core-web-md` 0.4.1 | [latincy/la_core_web_md](https://huggingface.co/latincy/la_core_web_md) | 0.4.1 | 80 MB |
+| lg | `la-core-web-lg` 0.4.1 | [latincy/la_core_web_lg](https://huggingface.co/latincy/la_core_web_lg) | 0.4.1 | 333 MB |
+| trf | `la-core-web-trf` 0.4.1 | [latincy/la_core_web_trf](https://huggingface.co/latincy/la_core_web_trf) | 0.4.1 | 850 MB |
 
-The PyPI version is the LatinCy release (0.3.0); `nlp.meta["version"]` reports the model's own version.
+<<PJB: review>> The PyPI version is the LatinCy release (0.4.1), and from 0.4.1 the model's own version (`nlp.meta["version"]`) is the same number.
 
 ## Choosing a size
 
 - **sm**, **md**, **lg** run on CPU without PyTorch; md and lg add floret word vectors.
-- **trf** uses a Latin BERT encoder, needs PyTorch, and ran about 3× slower than lg in a CPU benchmark (203 vs 620 words/s); a GPU is recommended.
+- **trf** uses a Latin BERT encoder, needs PyTorch, and ran about 3× slower than lg in a CPU benchmark (203 vs 620 words/s); a GPU is recommended. <<CC: note: benchmark was on 3.9.x models; 0.4.1 trf makes two encoder passes per document instead of four, not re-measured>>
 - Accuracy for each model is reported on its model card (links above).
 
 ## Use

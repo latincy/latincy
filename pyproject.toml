@@ -1,6 +1,6 @@
 [project]
 name = "latincy"
-version = "0.3.0"
+version = "0.4.1"
 description = "Package installer for the LatinCy pipelines"
 readme = "README.md"
 license = "MIT"
@@ -21,12 +21,12 @@ classifiers = [
 authors = [{ name = "Patrick J. Burns" }]
 # Model pins: must equal src/latincy/models.json (tests/test_table.py).
 # Each la-core-web-* on PyPI is a pointer sdist that installs the HF wheel.
-dependencies = ["la-core-web-sm==0.3.0"]
+dependencies = ["la-core-web-sm==0.4.1"]
 
 [project.optional-dependencies]
-md = ["la-core-web-md==0.3.0"]
-lg = ["la-core-web-lg==0.3.0"]
-trf = ["la-core-web-trf==0.3.0"]
+md = ["la-core-web-md==0.4.1"]
+lg = ["la-core-web-lg==0.4.1"]
+trf = ["la-core-web-trf==0.4.1"]
 
 [project.urls]
 Homepage = "https://huggingface.co/latincy"
