@@ -1,5 +1,4 @@
 {
-  "set": "LatinCy 0.3: the published 3.9.x HF wheels, released on PyPI as 0.3.0",
   "models": {
     "sm": {
       "dist": "la_core_web_sm",

@@ -41,3 +41,5 @@ packages = ["src/latincy"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src/latincy", "tests", "tools", "assets", "README.md", "LICENSE", "CHANGELOG.md"]
+# Old release covers stay in git for their PyPI pages but are not shipped.
+exclude = ["assets/latincy-v0_3-cover.png"]
