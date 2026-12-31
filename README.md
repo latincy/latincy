@@ -36,7 +36,8 @@ The PyPI version is the LatinCy release (0.4.1), and from 0.4.1 the model's own 
 ## Choosing a size
 
 - **sm**, **md**, **lg** run on CPU without PyTorch; md and lg add floret word vectors.
-- **trf** uses a Latin BERT encoder, needs PyTorch, and ran about 3× slower than lg in a CPU benchmark (203 vs 620 words/s); a GPU is recommended. <<CC: note: benchmark was on 3.9.x models; 0.4.1 trf makes two encoder passes per document instead of four, not re-measured>>
+<<PJB: review>> <<CC: note: re-measured 2026-12-31 on the 0.4.1 wheels; the 3.9.x claim (trf 3x slower) no longer holds on this machine. The GPU advice was dropped because it was not measured; put it back if you want it.>>
+- **trf** uses a Latin BERT encoder and needs PyTorch. In a CPU benchmark of the 0.4.1 models (Apple M1 Pro, 500 test-set sentences), trf ran at 706 words/s and lg at 466; speed on other machines will differ.
 - Accuracy for each model is reported on its model card (links above).
 
 ## Use
