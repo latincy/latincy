@@ -3,43 +3,39 @@
   "models": {
     "sm": {
       "dist": "la_core_web_sm",
-      "version": "3.9.8",
+      "version": "0.4.1",
       "repo": "latincy/la_core_web_sm",
-      "revision": "c433837a66f74643ba49bf853b87927954c7d701",
-      "filename": "la_core_web_sm-3.9.8-py3-none-any.whl",
-      "sha256": "32c981b04ac18e567445362d092b6bbce6b715a40d1686975502c727c867c39b",
-      "bytes": 19192061,
-      "pypi_version": "0.3.0"
+      "revision": "3103dfd1094ce228d834d67acbbd2ef8dec7b4bb",
+      "filename": "la_core_web_sm-0.4.1-py3-none-any.whl",
+      "sha256": "12596ad04a0141e2f31cf25d7b6216dbceb89b6cd827e1aac5702c45d3d2f406",
+      "bytes": 26592150
     },
     "md": {
       "dist": "la_core_web_md",
-      "version": "3.9.8",
+      "version": "0.4.1",
       "repo": "latincy/la_core_web_md",
-      "revision": "45c9ac84afecfeb54bc0f6abacbc0aaf9ce1850e",
-      "filename": "la_core_web_md-3.9.8-py3-none-any.whl",
-      "sha256": "73703cddc90b4cc945833ae9824b1edf397c4f4c8ec69dd4e39883fc82a5ae11",
-      "bytes": 72876704,
-      "pypi_version": "0.3.0"
+      "revision": "8c3a1da71cf6897d301ed20cf2e313d1128a498b",
+      "filename": "la_core_web_md-0.4.1-py3-none-any.whl",
+      "sha256": "03cd5e45ac6d77141ef95007059f9b63a71bb41c4ca74745ac175f4620403064",
+      "bytes": 80426285
     },
     "lg": {
       "dist": "la_core_web_lg",
-      "version": "3.9.8",
+      "version": "0.4.1",
       "repo": "latincy/la_core_web_lg",
-      "revision": "eef57207424f80d2e3806315bdc08554f432f740",
-      "filename": "la_core_web_lg-3.9.8-py3-none-any.whl",
-      "sha256": "5b5ca107fd74f5d5abc5269aa3a9710a93c69ff31109c89a5d7ac289f9ddfe72",
-      "bytes": 296937794,
-      "pypi_version": "0.3.0"
+      "revision": "b3a2c8733ce44dd8d7d4b61d3087a202f6c23f37",
+      "filename": "la_core_web_lg-0.4.1-py3-none-any.whl",
+      "sha256": "c4ef083862de64d245e33b82ecd177218fd27c8bed21297581a13a6a694be28a",
+      "bytes": 333070199
     },
     "trf": {
       "dist": "la_core_web_trf",
-      "version": "3.9.10",
+      "version": "0.4.1",
       "repo": "latincy/la_core_web_trf",
-      "revision": "0998866dfed04656786d1a9824276034e551c287",
-      "filename": "la_core_web_trf-3.9.10-py3-none-any.whl",
-      "sha256": "107bb46532b5330e5bda4b73ef79f3ffc99e38ff5e4dae2dc59a6a31f7f40adf",
-      "bytes": 1688948946,
-      "pypi_version": "0.3.0"
+      "revision": "931d234be6e2603d00c7fd7244ced381415649c2",
+      "filename": "la_core_web_trf-0.4.1-py3-none-any.whl",
+      "sha256": "b9a23abe0afef836e044d93afda2e75477f1277e890db48b08087d57dd517c69",
+      "bytes": 850019745
     }
   }
 }
