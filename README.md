@@ -8,7 +8,6 @@
 
 Installs and loads the [LatinCy](https://huggingface.co/latincy) spaCy pipelines for Latin.
 
-<<PJB: review>> <<CC: note: new cover for 0.4.1 from tools/make_cover.py (same design as 0.3.0: Gesner's shell four times, light to dark, between two blue rules), retitled like the LatinCy Pipelines cover: "LatinCy Installer v0.4.1 cancellus", nickname lowercase and slanted. A new file per release, so the 0.3.0 PyPI page keeps its own cover. Its URL resolves only once the latincy repo is pushed to GitHub.>>
 <p align="center"><img src="https://raw.githubusercontent.com/latincy/latincy/main/assets/latincy-v0_4_1-cover.png" alt="LatinCy Installer v0.4.1 (cancellus): Gesner's shell, four times, light to dark" width="400"></p>
 <p align="center"><sub>« Cancelli in buccino effigies » — from Conrad Gesner's <i>Historiae animalium liber IV, qui est de piscium &amp; aquatilium animantium natura</i> (Frankfurt, 1604), p. 164; <a href="https://archive.org/details/ConradiGesnerimIVGess/page/164/mode/1up">Internet Archive</a></sub></p>
 
