@@ -8,8 +8,8 @@
 
 Installs and loads the [LatinCy](https://huggingface.co/latincy) spaCy pipelines for Latin.
 
-<p align="center"><img src="https://raw.githubusercontent.com/latincy/latincy/main/assets/latincy-v0_3-cover.png" alt="LatinCy Installer v0.3.0 — Cancellus" width="400"></p>
-<<CC: note: cover alt text names v0.3.0; keep the Cancellus cover for 0.4.1 or a new one?>>
+<<PJB: review>> <<CC: note: new cover for 0.4.1 from tools/make_cover.py (same design as 0.3.0: Gesner's shell four times, light to dark, between two blue rules), retitled like the LatinCy Pipelines cover: "LatinCy Installer v0.4.1 cancellus", nickname lowercase and slanted. A new file per release, so the 0.3.0 PyPI page keeps its own cover. Its URL resolves only once the latincy repo is pushed to GitHub.>>
+<p align="center"><img src="https://raw.githubusercontent.com/latincy/latincy/main/assets/latincy-v0_4_1-cover.png" alt="LatinCy Installer v0.4.1 (cancellus): Gesner's shell, four times, light to dark" width="400"></p>
 <p align="center"><sub>« Cancelli in buccino effigies » — from Conrad Gesner's <i>Historiae animalium liber IV, qui est de piscium &amp; aquatilium animantium natura</i> (Frankfurt, 1604), p. 164; <a href="https://archive.org/details/ConradiGesnerimIVGess/page/164/mode/1up">Internet Archive</a></sub></p>
 
 ## Install
@@ -25,8 +25,6 @@ Each model can also be installed on its own, e.g. `pip install la-core-web-lg`.
 
 ## Models
 
-<<PJB: review>>
-
 | size | PyPI package | model on Hugging Face | model version | download |
 |---|---|---|---|---|
 | sm | `la-core-web-sm` 0.4.1 | [latincy/la_core_web_sm](https://huggingface.co/latincy/la_core_web_sm) | 0.4.1 | 27 MB |
@@ -34,7 +32,7 @@ Each model can also be installed on its own, e.g. `pip install la-core-web-lg`.
 | lg | `la-core-web-lg` 0.4.1 | [latincy/la_core_web_lg](https://huggingface.co/latincy/la_core_web_lg) | 0.4.1 | 333 MB |
 | trf | `la-core-web-trf` 0.4.1 | [latincy/la_core_web_trf](https://huggingface.co/latincy/la_core_web_trf) | 0.4.1 | 850 MB |
 
-<<PJB: review>> The PyPI version is the LatinCy release (0.4.1), and from 0.4.1 the model's own version (`nlp.meta["version"]`) is the same number.
+The PyPI version is the LatinCy release (0.4.1), and from 0.4.1 the model's own version (`nlp.meta["version"]`) is the same number.
 
 ## Choosing a size
 

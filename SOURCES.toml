@@ -21,9 +21,10 @@ license = "MIT"
 published = ["pypi:la-core-web-sm", "pypi:la-core-web-md", "pypi:la-core-web-lg", "pypi:la-core-web-trf"]
 inputs = []
 
-# README cover (also the catalog cover, LAT-033).
+# README cover, made by tools/make_cover.py (also the catalog cover, LAT-033). One file per release:
+# assets/latincy-v0_3-cover.png stays for the 0.3.0 README on PyPI.
 [artifacts.cover]
-path = "assets/latincy-v0_3-cover.png"
+path = "assets/latincy-v0_4_1-cover.png"
 license = "public-domain"
 inputs = [
   { ref = "gesner-historia-animalium-iv-1604", role = "publishes", via = "\"Cancelli in buccino effigies\" woodcut (p. 164): the shell repeated four times, set with the LatinCy Installer label (README cover)" },
